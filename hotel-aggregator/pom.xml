@@ -7,7 +7,11 @@
 
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
+		<sonar.organization>aneeza812</sonar.organization>
+		<sonar.projectKey>aneeza812_hotel-checkin</sonar.projectKey>
 	</properties>
+
 	<modules>
 		<module>../hotel-bom</module>
 		<module>../hotel-parent</module>
@@ -16,4 +20,16 @@
 		<module>../hotel-swing</module>
 		<module>../hotel-report</module>
 	</modules>
+
+	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.sonarsource.scanner.maven</groupId>
+					<artifactId>sonar-maven-plugin</artifactId>
+					<version>5.1.0.4751</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
+	</build>
 </project>
