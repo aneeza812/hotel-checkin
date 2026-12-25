@@ -22,7 +22,7 @@ jobs:
         key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
         restore-keys: ${{ runner.os }}-m2-
     - name: Build with Maven and analyze with SonarCloud
-      run: ./mvnw clean verify sonar:sonar -Pjacoco
+      run: ./mvnw clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Pjacoco
       working-directory: hotel-aggregator
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
