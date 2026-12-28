@@ -18,13 +18,13 @@ public class HotelController {
 		this.transactionManager = transactionManager;
 	}
 
-	public void allGuests() {
+	public synchronized void allGuests() {
 		hotelView.showAllGuests(
 			transactionManager.doInTransaction(
 				(guestRepository, roomRepository) -> guestRepository.findAll()));
 	}
 
-	public void newGuest(Guest guest) {
+	public synchronized void newGuest(Guest guest) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Guest existingGuest = guestRepository.findById(guest.getId());
 			if (existingGuest != null) {
@@ -37,7 +37,7 @@ public class HotelController {
 		});
 	}
 
-	public void deleteGuest(Guest guest) {
+	public synchronized void deleteGuest(Guest guest) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Guest storedGuest = guestRepository.findById(guest.getId());
 			if (storedGuest == null) {
@@ -54,13 +54,13 @@ public class HotelController {
 		});
 	}
 	
-	public void allRooms() {
+	public synchronized void allRooms() {
 		hotelView.showAllRooms(
 				transactionManager.doInTransaction(
 					(guestRepository, roomRepository) -> roomRepository.findAll()));	
 	}
 
-	public void newRoom(Room room) {
+	public synchronized void newRoom(Room room) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Room existingRoom = roomRepository.findByNumber(room.getNumber());
 			if (existingRoom != null) {
@@ -73,7 +73,7 @@ public class HotelController {
 		});
 	}
 
-	public void deleteRoom(Room room) {
+	public synchronized void deleteRoom(Room room) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Room storedRoom = roomRepository.findByNumber(room.getNumber());
 			if (storedRoom == null) {
@@ -90,7 +90,7 @@ public class HotelController {
 		});
 	}
 
-	public void checkIn(Guest guest, Room room) {
+	public synchronized void checkIn(Guest guest, Room room) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Guest storedGuest = guestRepository.findById(guest.getId());
 			Room storedRoom = roomRepository.findByNumber(room.getNumber());
@@ -121,7 +121,7 @@ public class HotelController {
 		});
 	}
 	
-	public void checkOut(Guest guest, Room room) {
+	public synchronized void checkOut(Guest guest, Room room) {
 		transactionManager.doInTransaction((guestRepository, roomRepository) -> {
 			Guest storedGuest = guestRepository.findById(guest.getId());
 			Room storedRoom = roomRepository.findByNumber(room.getNumber());

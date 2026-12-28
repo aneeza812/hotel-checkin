@@ -21,8 +21,10 @@ jobs:
         path: ~/.m2
         key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
         restore-keys: ${{ runner.os }}-m2-
+    - name: Install window manager for GUI tests
+      run: sudo apt-get update && sudo apt-get install -y metacity
     - name: Build with Maven, mutation testing, Coveralls and SonarCloud
-      run: ./mvnw clean verify org.eluder.coveralls:coveralls-maven-plugin:report org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Pjacoco,pit -DrepoToken=$COVERALLS_REPO_TOKEN
+      run: xvfb-run --auto-servernum --server-args="-screen 0 1280x1024x24" bash -c 'metacity --sm-disable --replace 2> /dev/null & sleep 3; ./mvnw clean verify org.eluder.coveralls:coveralls-maven-plugin:report org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Pjacoco,pit -DrepoToken=$COVERALLS_REPO_TOKEN'
       working-directory: hotel-aggregator
       env:
         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
