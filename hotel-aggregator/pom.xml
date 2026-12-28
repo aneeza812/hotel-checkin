@@ -10,6 +10,9 @@
 		<sonar.host.url>https://sonarcloud.io</sonar.host.url>
 		<sonar.organization>aneeza812</sonar.organization>
 		<sonar.projectKey>aneeza812_hotel-checkin</sonar.projectKey>
+		<sonar.issue.ignore.multicriteria>e11</sonar.issue.ignore.multicriteria>
+		<sonar.issue.ignore.multicriteria.e11.ruleKey>java:S2699</sonar.issue.ignore.multicriteria.e11.ruleKey>
+		<sonar.issue.ignore.multicriteria.e11.resourceKey>**/*SwingViewTest.java</sonar.issue.ignore.multicriteria.e11.resourceKey>
 	</properties>
 
 	<modules>
