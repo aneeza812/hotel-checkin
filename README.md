@@ -7,8 +7,20 @@
 Java 17 Swing desktop application on MongoDB with multi-document transactions.
 Exam project for Automated Software Testing, University of Florence.
 
-## Build
+## How to build
+
+Requires Java 17 and Docker.
+
 ```
 cd hotel-aggregator
-./mvnw clean verify -Pjacoco
+./mvnw clean verify -Pjacoco,pit
 ```
+
+## How to run
+
+```
+docker compose up -d
+java -jar hotel-swing/target/hotel-swing-0.0.1-SNAPSHOT-jar-with-dependencies.jar
+```
+
+Options: `--mongo-host`, `--mongo-port`, `--db-name`, `--db-guest-collection`, `--db-room-collection`.
