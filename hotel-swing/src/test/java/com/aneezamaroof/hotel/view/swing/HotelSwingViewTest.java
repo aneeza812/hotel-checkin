@@ -39,10 +39,12 @@ public class HotelSwingViewTest extends AssertJSwingJUnitTestCase {
 		GuiActionRunner.execute(() -> {
 			hotelSwingView = new HotelSwingView();
 			hotelSwingView.setHotelController(hotelController);
+			hotelSwingView.setAlwaysOnTop(true);
 			return hotelSwingView;
 		});
 		window = new FrameFixture(robot(), hotelSwingView);
 		window.show();
+		window.label("errorMessageLabel").click();
 	}
 
 	@Override
